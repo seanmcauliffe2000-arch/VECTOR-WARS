@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dtbnl1u67ym6q"]
+
+[ext_resource type="Script" uid="uid://dmyugayuxne4u" path="res://VECTOR WARS/scripts/main_menu.gd" id="1_lqcfr"]
+[ext_resource type="FontFile" uid="uid://pbm1o7qjhx3c" path="res://VECTOR WARS/fonts/batmfa__.ttf" id="2_qokon"]
+[ext_resource type="AudioStream" uid="uid://c7y7oa2cosq7p" path="res://VECTOR WARS/audio/Fire.sfxr" id="3_ld6y8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dqxiu"]
+font = ExtResource("2_qokon")
+font_size = 140
+font_color = Color(0.25490198, 0.75686276, 1, 1)
+
+[node name="Main Menu" type="Node2D" unique_id=443311226]
+script = ExtResource("1_lqcfr")
+
+[node name="Button_Manager" type="Control" parent="." unique_id=468701409]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start" type="Button" parent="Button_Manager" unique_id=1256944176]
+layout_mode = 0
+offset_left = 399.00003
+offset_top = 276.0
+offset_right = 521.0
+offset_bottom = 325.0
+scale = Vector2(2.6771123, 2.6399999)
+theme_override_fonts/font = ExtResource("2_qokon")
+text = "Start"
+flat = true
+
+[node name="Quit" type="Button" parent="Button_Manager" unique_id=1668134290]
+layout_mode = 0
+offset_left = 398.99997
+offset_top = 457.0
+offset_right = 521.0
+offset_bottom = 506.0
+scale = Vector2(2.6400013, 2.7200012)
+theme_override_fonts/font = ExtResource("2_qokon")
+text = "Quit"
+flat = true
+
+[node name="Options" type="Button" parent="Button_Manager" unique_id=75451278]
+layout_mode = 0
+offset_left = 398.99997
+offset_top = 366.0
+offset_right = 521.0
+offset_bottom = 415.0
+scale = Vector2(2.6400013, 2.7200012)
+theme_override_fonts/font = ExtResource("2_qokon")
+text = "Controls"
+flat = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Button_Manager" unique_id=1769128471]
+stream = ExtResource("3_ld6y8")
+
+[node name="Title" type="Label" parent="." unique_id=1489059622]
+offset_left = 197.0
+offset_top = 40.0
+offset_right = 959.0
+offset_bottom = 323.0
+text = "VECTOR 
+WARS"
+label_settings = SubResource("LabelSettings_dqxiu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button_Manager/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Button_Manager/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Button_Manager/Options" to="." method="_on_options_pressed"]

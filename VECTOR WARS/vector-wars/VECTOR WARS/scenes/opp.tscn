@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dp0p3ik6327oa"]
+
+[ext_resource type="Script" uid="uid://dtpnxvysc6dt4" path="res://VECTOR WARS/scripts/opponent.gd" id="1_vgohx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gskrl"]
+size = Vector2(20, 149)
+
+[node name="Opp" type="Node2D" unique_id=864721526]
+
+[node name="Opponent" type="Area2D" parent="." unique_id=1590814923]
+position = Vector2(466, 260)
+scale = Vector2(1.12, 1)
+script = ExtResource("1_vgohx")
+
+[node name="Sprite2D" type="Sprite2D" parent="Opponent" unique_id=91819535]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Opponent" unique_id=2098791430]
+position = Vector2(0, 24.5)
+scale = Vector2(2.56, 1)
+shape = SubResource("RectangleShape2D_gskrl")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=2091227789]

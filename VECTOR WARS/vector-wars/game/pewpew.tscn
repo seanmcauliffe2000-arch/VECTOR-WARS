@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cfee6t252uuji"]
+
+[ext_resource type="Script" uid="uid://b17pj4872ek4u" path="res://VECTOR WARS/scripts/pewpew.gd" id="1_tgy1q"]
+[ext_resource type="Script" uid="uid://dak1b22evyd00" path="res://VECTOR WARS/scripts/canvas_layer.gd" id="2_uwbsj"]
+[ext_resource type="Script" uid="uid://d0hkn2q5bqo2o" path="res://VECTOR WARS/scripts/UI.gd" id="3_t0snh"]
+[ext_resource type="FontFile" uid="uid://pbm1o7qjhx3c" path="res://VECTOR WARS/fonts/batmfa__.ttf" id="4_qbldw"]
+[ext_resource type="PackedScene" uid="uid://bu78rwx2mgxa2" path="res://player.tscn" id="5_m7u44"]
+[ext_resource type="AudioStream" uid="uid://c7y7oa2cosq7p" path="res://VECTOR WARS/audio/Fire.sfxr" id="6_u764s"]
+[ext_resource type="Script" uid="uid://dwfqncjvkrja3" path="res://VECTOR WARS/scripts/player_body.gd" id="7_v8agp"]
+[ext_resource type="PackedScene" uid="uid://dajc5du4cdgty" path="res://VECTOR WARS/scenes/opponent.tscn" id="8_tgy1q"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_w8npm"]
+font = ExtResource("4_qbldw")
+
+[sub_resource type="LabelSettings" id="LabelSettings_mpyf4"]
+font = ExtResource("4_qbldw")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8agp"]
+size = Vector2(19.921875, 101.5)
+
+[node name="pewpew" type="Node2D" unique_id=2088825911]
+script = ExtResource("1_tgy1q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1960781979]
+script = ExtResource("2_uwbsj")
+
+[node name="UI box" type="Node2D" parent="CanvasLayer" unique_id=1542039209]
+script = ExtResource("3_t0snh")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=177964989]
+offset_left = 16.0
+offset_top = 5.0
+offset_right = 109.0
+offset_bottom = 27.99999
+scale = Vector2(1.6622952, 2.3507695)
+text = "Bullets:"
+label_settings = SubResource("LabelSettings_w8npm")
+
+[node name="Bullet Count" type="Label" parent="CanvasLayer" unique_id=79634929]
+offset_left = 171.0
+offset_top = 5.0
+offset_right = 273.0
+offset_bottom = 28.0
+scale = Vector2(1.6622952, 2.3507695)
+text = "Num"
+label_settings = SubResource("LabelSettings_mpyf4")
+
+[node name="Spawn Control" type="Node2D" parent="CanvasLayer" unique_id=1795200631]
+position = Vector2(-275, -8)
+
+[node name="Spawn_1" type="Marker2D" parent="CanvasLayer/Spawn Control" unique_id=1530795446]
+
+[node name="Spawn_2" type="Marker2D" parent="CanvasLayer/Spawn Control" unique_id=1248388088]
+
+[node name="Spawn_3" type="Marker2D" parent="CanvasLayer/Spawn Control" unique_id=1212063623]
+
+[node name="player" parent="." unique_id=896617756 instance=ExtResource("5_m7u44")]
+position = Vector2(301, 332)
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=253017044]
+position = Vector2(0, -16)
+
+[node name="Marker2D" type="Marker2D" parent="player" unique_id=1352880852]
+position = Vector2(25, -52)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="player" unique_id=447325929]
+stream = ExtResource("6_u764s")
+
+[node name="Player Body2" type="Area2D" parent="player" unique_id=686000058]
+script = ExtResource("7_v8agp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Player Body2" unique_id=54094336]
+position = Vector2(25.5, 50.75)
+scale = Vector2(2.56, 1)
+shape = SubResource("RectangleShape2D_v8agp")
+
+[node name="Opponent" parent="." unique_id=1259266752 instance=ExtResource("8_tgy1q")]
+position = Vector2(246.99998, -45)
+
+[node name="Opponent2" parent="." unique_id=992680172 instance=ExtResource("8_tgy1q")]
+position = Vector2(-188, 309)
+
+[node name="Opponent3" parent="." unique_id=1266719157 instance=ExtResource("8_tgy1q")]
+position = Vector2(641, 447)
+
+[node name="Opponent4" parent="." unique_id=714349166 instance=ExtResource("8_tgy1q")]
+position = Vector2(781, 19)
+
+[connection signal="area_entered" from="player/Player Body2" to="player/Player Body2" method="_on_area_entered"]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dqitpljjmj2ht"]
+
+[ext_resource type="Script" uid="uid://bwc3b06wp6q" path="res://VECTOR WARS/scenes/Bullet_Opp.gd" id="1_kabbw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7jg6"]
+
+[node name="Area2D" type="Area2D" unique_id=567535689]
+script = ExtResource("1_kabbw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2125232693]
+shape = SubResource("RectangleShape2D_h7jg6")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
